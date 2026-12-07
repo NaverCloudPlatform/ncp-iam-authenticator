@@ -35,6 +35,13 @@ type Token struct {
 	Expiration time.Time
 }
 
+// ExpireBy makes the token expire no later than the given time, such as the expiration of temporary credentials
+func (t *Token) ExpireBy(limit time.Time) {
+	if !limit.IsZero() && limit.Before(t.Expiration) {
+		t.Expiration = limit
+	}
+}
+
 type Claim struct {
 	TimeStamp string `json:"timestamp"`
 	AccessKey string `json:"accessKey"`

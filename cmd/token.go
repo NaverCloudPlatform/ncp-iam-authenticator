@@ -40,6 +40,7 @@ func NewTokenCmd(defaultOptions *rootOptions) *cobra.Command {
 			if err != nil {
 				log.Fatal().Err(err).Msg("failed to gen token")
 			}
+			tok.ExpireBy(credentialConfig.Expiration)
 
 			genToken, err := gen.FormatJSON(*tok)
 			if err != nil {

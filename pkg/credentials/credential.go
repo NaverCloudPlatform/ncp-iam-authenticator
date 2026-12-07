@@ -10,6 +10,7 @@ import (
 	"log"
 	"os"
 	"strings"
+	"time"
 )
 
 var (
@@ -25,6 +26,8 @@ var (
 type Config struct {
 	*ncloud.APIKey
 	ApiUrl string
+	// Expiration is set only for temporary credentials
+	Expiration time.Time
 }
 
 func NewCredentialConfig(configPath string, profile string) (*Config, error) {
@@ -34,11 +37,18 @@ func NewCredentialConfig(configPath string, profile string) (*Config, error) {
 		return cfg, nil
 	}
 
-	cfg = NewCredentialFromFile(configPath, profile)
+	// a pod using pod identity may not be able to create the config file
+	if !PodIdentityConfigured() || configFileExists(configPath) {
+		cfg = NewCredentialFromFile(configPath, profile)
 
-	if cfg != nil && cfg.Valid() {
-		os.Setenv(constants.ApiGwUrlEnv, cfg.ApiUrl)
-		return cfg, nil
+		if cfg != nil && cfg.Valid() {
+			os.Setenv(constants.ApiGwUrlEnv, cfg.ApiUrl)
+			return cfg, nil
+		}
+	}
+
+	if PodIdentityConfigured() {
+		return NewCredentialFromPodIdentity()
 	}
 
 	if err := cfg.NewCredentialFromCommandLine(); err != nil {
@@ -141,11 +151,11 @@ func NewCredentialFromEnv() *Config {
 	}
 
 	return &Config{
-		&ncloud.APIKey{
+		APIKey: &ncloud.APIKey{
 			AccessKey: id,
 			SecretKey: secret,
 		},
-		url,
+		ApiUrl: url,
 	}
 }
 
