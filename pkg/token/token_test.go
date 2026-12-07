@@ -316,3 +316,34 @@ func Test_generator_Get(t *testing.T) {
 		})
 	}
 }
+
+func TestToken_ExpireBy(t *testing.T) {
+	expiration := time.Date(2026, 12, 7, 13, 4, 0, 0, time.UTC)
+	type args struct {
+		limit time.Time
+	}
+	tests := []struct {
+		name string
+		args args
+		want time.Time
+	}{
+		{
+			"zero limit keeps expiration", args{limit: time.Time{}}, expiration,
+		},
+		{
+			"later limit keeps expiration", args{limit: expiration.Add(time.Minute)}, expiration,
+		},
+		{
+			"earlier limit shortens expiration", args{limit: expiration.Add(-time.Minute)}, expiration.Add(-time.Minute),
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			tok := &Token{Token: "test", Expiration: expiration}
+			tok.ExpireBy(tt.args.limit)
+			if !tok.Expiration.Equal(tt.want) {
+				t.Errorf("ExpireBy() Expiration = %v, want %v", tok.Expiration, tt.want)
+			}
+		})
+	}
+}
