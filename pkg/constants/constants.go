@@ -10,6 +10,9 @@ const (
 	SecretKeyEnv       = "NCLOUD_SECRET_KEY"
 	ApiGwUrlEnv        = "NCLOUD_API_GW"
 
+	PodIdentityTokenFileEnv   = "NCLOUD_POD_IDENTITY_TOKEN_FILE"
+	PodIdentityAPIEndpointEnv = "NCLOUD_POD_IDENTITY_API_ENDPOINT"
+
 	AccessKeyIdFileKey     = "ncloud_access_key_id"
 	SecretAccessKeyFileKey = "ncloud_secret_access_key"
 	ApiUrlFileKey          = "ncloud_api_url"
