@@ -1,9 +1,9 @@
 module github.com/NaverCloudPlatform/ncp-iam-authenticator
 
-go 1.18
+go 1.27
 
 require (
-	github.com/NaverCloudPlatform/ncloud-sdk-go-v2 v1.6.3
+	github.com/NaverCloudPlatform/ncloud-sdk-go-v2 v1.6.32
 	github.com/deiwin/interact v0.0.0-20150409130834-720596b65af8
 	github.com/pkg/errors v0.9.1
 	github.com/rs/zerolog v1.29.0
@@ -32,11 +32,11 @@ require (
 	github.com/pmezard/go-difflib v1.0.0 // indirect
 	github.com/spf13/pflag v1.0.5 // indirect
 	github.com/stretchr/objx v0.4.0 // indirect
-	golang.org/x/net v0.7.0 // indirect
+	golang.org/x/net v0.23.0 // indirect
 	golang.org/x/oauth2 v0.0.0-20220223155221-ee480838109b // indirect
-	golang.org/x/sys v0.5.0 // indirect
-	golang.org/x/term v0.5.0 // indirect
-	golang.org/x/text v0.7.0 // indirect
+	golang.org/x/sys v0.18.0 // indirect
+	golang.org/x/term v0.18.0 // indirect
+	golang.org/x/text v0.14.0 // indirect
 	golang.org/x/time v0.0.0-20220210224613-90d013bbcef8 // indirect
 	google.golang.org/appengine v1.6.7 // indirect
 	google.golang.org/protobuf v1.28.1 // indirect
